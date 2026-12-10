@@ -2,7 +2,9 @@
    cyberpunk.css — LIGHT monochrome cyberpunk / HUD theme
    White base + black ink, high contrast for readability.
    Texture: grain, faint scanlines, technical grid, HUD brackets,
-   cut corners, mono labels. One cobalt-blue accent used sparingly.
+   cut corners, mono labels. Pure white surfaces + black lines/markers;
+   steel blue for small decorations (sidebar edge/brackets, name bar, dates,
+   heading rule); crimson for kicker, current page, hovers and honors.
    Images keep their natural colors (no grayscale).
    Scoped under body.cyber — toggle by adding/removing the class.
    ============================================================ */
@@ -13,21 +15,23 @@ body.cyber {
 	--bg-2:      #ffffff;
 	--sidebar:   #f5f7fa;
 	--panel:     rgba(255, 255, 255, 0.66);
-	--ink:       #11213d;   /* navy ink — headings / strong */
-	--ink-soft:  #2c3340;   /* body text (navy-tinted charcoal) */
-	--dim:       #727a86;   /* meta / muted */
-	--faint:     #aeb6c2;
-	--line:      rgba(17, 33, 61, 0.13);
-	--line-mid:  rgba(17, 33, 61, 0.28);
-	--line-hot:  rgba(17, 33, 61, 0.52);
-	--accent:    #235787;   /* steel navy blue (structural accent) */
-	--accent-rgb: 35,87,135;
-	--accent-deep: #1c4475; /* deeper navy */
-	--lav:       #a8c4ef;   /* light blue (sidebar highlights) */
-	--side-grad: linear-gradient(165deg, #235787 0%, #1c4475 30%, #11213d 66%, #0a1426 100%);   /* navy blend */
+	--ink:       #111111;   /* near-black — headings / strong */
+	--ink-soft:  #333333;   /* body text (charcoal) */
+	--dim:       #6e6e6e;   /* meta / muted */
+	--faint:     #b4b4b4;
+	--line:      rgba(0, 0, 0, 0.12);
+	--line-mid:  rgba(0, 0, 0, 0.26);
+	--line-hot:  rgba(0, 0, 0, 0.50);
+	--accent:    #111111;   /* monochrome structural accent (black) */
+	--accent-rgb: 17,17,17;
+	--accent-deep: #000000;
+	--lav:       #d4d4d4;
+	--side-grad: linear-gradient(165deg, #333333 0%, #111111 100%);
 	--accent-dim:rgba(var(--accent-rgb), 0.45);
 	--glow:      0 0 0.5em rgba(var(--accent-rgb), 0.30);
-	--red:       #c80f2e;   /* crimson — second accent */
+	--blue:      #235787;   /* steel navy — small decorative accents only */
+	--blue-rgb:  35,87,135;
+	--red:       #c80f2e;   /* crimson — emphasis / current state */
 	--red-deep:  #a60b26;   /* darker crimson (hover) */
 	--red-rgb:   200,15,46;
 	--red-dim:   rgba(200,15,46,0.42);
@@ -101,27 +105,26 @@ body.cyber #main a {
 	transition: color .2s ease, text-shadow .2s ease;
 }
 body.cyber #main a:hover {
-	color: var(--accent) !important;
-	text-shadow: var(--glow);
+	color: var(--red) !important;
 }
 /* underline only genuine prose links — not icon links (.bi / .icon) */
 body.cyber #main .text-content a:not(.image):not(.tag):not(.bi):not(.icon) {
 	border-bottom: 1px solid var(--line-mid);
 }
 body.cyber #main .text-content a:not(.image):not(.tag):not(.bi):not(.icon):hover {
-	border-bottom-color: var(--accent);
+	border-bottom-color: var(--red);
 }
 
 /* ---------- Sidebar (#header) -------------------------------- */
 
-/* clean white sidebar — red↔blue gradient edge + blue/red accents */
+/* clean white sidebar — blue hairline edge + brackets, red current page */
 body.cyber #header {
 	background: #ffffff;
 	color: var(--ink-soft);
-	/* inner-edge decorative line — solid blue, hairline */
-	border-left: 1px solid var(--accent);
+	/* inner-edge decorative line — blue hairline */
+	border-left: 1px solid var(--blue);
 }
-/* HUD corner brackets on the sidebar header — both blue */
+/* HUD corner brackets on the sidebar header — blue */
 body.cyber #header > header { position: relative; }
 body.cyber #header > header::before,
 body.cyber #header > header::after {
@@ -129,8 +132,8 @@ body.cyber #header > header::after {
 	position: absolute;
 	width: 18px; height: 18px;
 }
-body.cyber #header > header::before { top: 18px; left: 18px; border-top: 1px solid var(--accent); border-left: 1px solid var(--accent); }
-body.cyber #header > header::after  { top: 18px; right: 18px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+body.cyber #header > header::before { top: 18px; left: 18px; border-top: 1px solid var(--blue); border-left: 1px solid var(--blue); }
+body.cyber #header > header::after  { top: 18px; right: 18px; border-top: 1px solid var(--blue); border-right: 1px solid var(--blue); }
 
 body.cyber #header h1,
 body.cyber #header h1 a { color: var(--ink); }
@@ -139,7 +142,7 @@ body.cyber #header h1 a { color: var(--ink); }
    sidebar is white here, so keep the ink color and reuse the hero glitch */
 body.cyber #header h1 a {
 	display: inline-block;
-	text-shadow: 0.5px 0 var(--accent-dim), -0.5px 0 rgba(200,15,46,0.4);
+	text-shadow: 0.5px 0 rgba(0,0,0,0.25), -0.5px 0 rgba(200,15,46,0.4);
 	transition: text-shadow .15s steps(2);
 }
 body.cyber #header h1 a:hover {
@@ -169,7 +172,7 @@ body.cyber #header header p::after {
 	left: 50%; bottom: 0;
 	transform: translateX(-50%);
 	width: 48px; height: 2px;
-	background: var(--accent);
+	background: var(--blue);
 }
 
 /* Avatar: natural color, white frame (no colored edge line over transparent margins) */
@@ -191,7 +194,7 @@ body.cyber #header > nav ul li a {
 	font-weight: 700;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: var(--red) !important;
+	color: var(--ink) !important;
 	border-radius: 0;
 	border-left: 1px solid transparent;
 	text-align: center;
@@ -201,31 +204,43 @@ body.cyber #header > nav ul li a::before {
 	content: ">";
 	position: absolute;
 	left: 2.2em;
-	color: var(--accent-dim);
+	color: var(--faint);
 	transition: color .2s ease, transform .2s ease;
 }
 body.cyber #header > nav ul li a:hover {
-	background: linear-gradient(90deg, rgba(var(--red-rgb),0.08), transparent);
-	color: var(--red-deep) !important;
-	border-left-color: var(--accent);
+	background: transparent;
+	color: var(--ink) !important;
+	border-left-color: var(--ink);
 }
 body.cyber #header > nav ul li a:hover::before {
-	color: var(--accent);
+	color: var(--ink);
 	transform: translateX(3px);
 }
 body.cyber #header > nav ul li a.active {
-	background: linear-gradient(90deg, rgba(var(--red-rgb),0.10), transparent);
-	color: var(--red-deep) !important;
-	border-left-color: var(--accent);
+	background: transparent;
+	color: var(--red) !important;
+	border-left-color: var(--red);
 	box-shadow: none;
 }
-body.cyber #header > nav ul li a.active::before { color: var(--accent); }
+body.cyber #header > nav ul li a.active::before { color: var(--red); }
+/* current page (static marker set in each page's nav) */
+body.cyber #header > nav ul li a.current {
+	color: var(--red) !important;
+	border-left-color: var(--red);
+	background: transparent;
+}
+body.cyber #header > nav ul li a.current::before { color: var(--red); }
 
 /* Social icons — alternating blue / red on hover */
 body.cyber #header > footer { border-top: 0; }
 body.cyber #header > footer .icons li a { color: var(--dim); transition: color .2s ease, transform .2s ease; }
-body.cyber #header > footer .icons li:nth-child(odd) a:hover { color: var(--accent) !important; transform: translateY(-2px); }
+body.cyber #header > footer .icons li:nth-child(odd) a:hover { color: var(--blue) !important; transform: translateY(-2px); }
 body.cyber #header > footer .icons li:nth-child(even) a:hover { color: var(--red) !important; transform: translateY(-2px); }
+
+/* ---------- Mobile title bar --------------------------------- */
+
+body.cyber #titleBar { background: #111111; }
+body.cyber #titleBar .toggle:before { background: #111111; border-left: 1px solid rgba(255,255,255,0.12); }
 
 /* ---------- Language switcher (HUD chip) --------------------- */
 
@@ -243,11 +258,11 @@ body.cyber .lang-switcher button {
 	border-radius: 0;
 	letter-spacing: 0.08em;
 }
-body.cyber .lang-switcher button:hover { color: var(--accent); }
+body.cyber .lang-switcher button:hover { color: var(--ink); }
 body.cyber .lang-switcher button.active {
 	background: var(--accent);
 	color: #fff;
-	box-shadow: 0 0 14px rgba(var(--accent-rgb),0.3);
+	box-shadow: none;
 }
 
 /* ---------- Section headings (mono kicker + bracket) --------- */
@@ -275,7 +290,7 @@ body.cyber #main > section > .container > h3::after {
 	position: absolute;
 	left: 0; bottom: 0;
 	width: 100%; height: 1px;
-	background: linear-gradient(90deg, var(--accent), var(--line-mid) 30%, transparent);
+	background: linear-gradient(90deg, var(--blue), var(--line-mid) 30%, transparent);
 }
 
 /* ---------- Hero name (glitch) ------------------------------- */
@@ -289,18 +304,18 @@ body.cyber .content-image-wrapper .text-content header.major h3 {
 	color: var(--ink);
 	text-transform: uppercase;
 	position: relative;
-	text-shadow: 0.5px 0 var(--accent-dim), -0.5px 0 rgba(200,15,46,0.4);
+	text-shadow: 0.5px 0 rgba(0,0,0,0.25), -0.5px 0 rgba(200,15,46,0.4);
 	transition: text-shadow .15s steps(2);
 }
 body.cyber .content-image-wrapper .text-content header.major h3:hover {
 	animation: glitch 0.4s steps(2) 2;
 }
 @keyframes glitch {
-	0%   { text-shadow: 2px 0 var(--accent), -2px 0 var(--red); transform: translate(0); }
-	25%  { text-shadow: -2px 0 var(--accent), 2px 0 var(--red); transform: translate(1px,-1px); }
-	50%  { text-shadow: 2px 0 var(--red), -2px 0 var(--accent); transform: translate(-1px,1px); }
-	75%  { text-shadow: -2px 0 var(--red), 2px 0 var(--accent); transform: translate(1px,0); }
-	100% { text-shadow: 0.5px 0 var(--accent-dim), -0.5px 0 rgba(200,15,46,0.4); transform: translate(0); }
+	0%   { text-shadow: 2px 0 var(--blue), -2px 0 var(--red); transform: translate(0); }
+	25%  { text-shadow: -2px 0 var(--blue), 2px 0 var(--red); transform: translate(1px,-1px); }
+	50%  { text-shadow: 2px 0 var(--red), -2px 0 var(--blue); transform: translate(-1px,1px); }
+	75%  { text-shadow: -2px 0 var(--red), 2px 0 var(--blue); transform: translate(1px,0); }
+	100% { text-shadow: 0.5px 0 rgba(0,0,0,0.25), -0.5px 0 rgba(200,15,46,0.4); transform: translate(0); }
 }
 
 body.cyber .content-image-wrapper .text-content > .lang-en,
@@ -314,7 +329,7 @@ body.cyber .text-content a.bi-bar-chart-line {
 	letter-spacing: 0.04em;
 	color: var(--dim);
 }
-body.cyber .text-content a.bi-bar-chart-line:hover { color: var(--accent); }
+body.cyber .text-content a.bi-bar-chart-line:hover { color: var(--ink); }
 
 /* ---------- Appointments ------------------------------------ */
 
@@ -335,7 +350,7 @@ body.cyber ul.appointments .appt-date {
 	font-family: "Space Mono", monospace;
 	font-size: 0.85em;
 	letter-spacing: 0.04em;
-	color: var(--accent);
+	color: var(--blue);
 	padding-top: 0.15em;
 }
 body.cyber ul.appointments .appt-role { color: var(--ink-soft); }
@@ -362,7 +377,7 @@ body.cyber .photo-gallery .photo-item img {
 body.cyber .photo-gallery .photo-item:hover {
 	transform: translateY(-5px);
 	border-color: var(--accent-dim);
-	box-shadow: 0 10px 28px rgba(20,22,29,0.18), 0 0 16px rgba(var(--accent-rgb),0.12);
+	box-shadow: 0 10px 28px rgba(20,22,29,0.18);
 }
 body.cyber .photo-gallery .photo-item:hover img { transform: scale(1.05); }
 body.cyber .photo-gallery .photo-item .photo-caption {
@@ -379,7 +394,7 @@ body.cyber .photo-gallery .photo-item .photo-caption {
    Thin border + clip-path → the diagonal cut is borderless (clean notch),
    same treatment as .photo-item / .image-text-container. */
 body.cyber .features article ol > a.image > img {
-	border: 1px solid var(--accent) !important;
+	border: 1px solid var(--line-mid) !important;
 	border-radius: 0 !important;
 	filter: none;
 	box-shadow: 0 2px 10px rgba(20,22,29,0.08);
@@ -388,26 +403,36 @@ body.cyber .features article ol > a.image > img {
 }
 body.cyber .features article ol > a.image:hover > img {
 	transform: translateY(-3px);
-	border-color: var(--accent);
-	box-shadow: 0 10px 26px rgba(20,22,29,0.16), 0 0 16px rgba(var(--accent-rgb),0.22);
+	border-color: var(--line-hot) !important;
+	box-shadow: 0 10px 26px rgba(20,22,29,0.16);
 }
 
-/* numbered markers → HUD squares (blue) */
+/* keep the topic figure inside its column (inline width:300px used to
+   overflow the 48% column and run under the paragraph) */
+body.cyber .features article ol > a.image {
+	padding-right: 1.4em;
+}
+body.cyber .features article ol > a.image > img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* numbered markers → HUD squares (black outline, black fill on hover) */
 body.cyber ol > li:before {
 	border-radius: 0;
-	color: var(--accent);
-	border: 1px solid var(--accent-dim);
-	background: rgba(var(--accent-rgb),0.05);
+	color: var(--ink);
+	border: 1px solid var(--ink);
+	background: #ffffff;
 	font-family: "Chakra Petch", sans-serif;
 	font-weight: 600;
 	clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
 	transition: background .25s ease, color .25s ease, box-shadow .25s ease;
 }
 body.cyber ol > li:hover:before {
-	background: var(--accent) !important;
+	background: var(--ink) !important;
 	color: #fff !important;
-	border-color: var(--accent) !important;
-	box-shadow: 0 0 16px rgba(var(--accent-rgb),0.35);
+	border-color: var(--ink) !important;
+	box-shadow: none;
 }
 
 /* unordered lists (Professional Service / Courses) → HUD cut-corner squares */
@@ -429,15 +454,15 @@ body.cyber #one .container ul > li::before {
 	top: 0.5em;
 	width: 0.58em;
 	height: 0.58em;
-	background: rgba(var(--accent-rgb), 0.12);
-	border: 1px solid var(--accent);
+	background: #ffffff;
+	border: 1px solid var(--ink);
 	clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
 	transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 body.cyber #one .container ul > li:hover::before {
-	background: var(--accent);
-	border-color: var(--accent);
-	box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.4);
+	background: var(--ink);
+	border-color: var(--ink);
+	box-shadow: none;
 }
 
 body.cyber .features article h4 {
@@ -461,10 +486,10 @@ body.cyber .image-text-container {
 	transition: border-color .3s ease, background .3s ease, transform .3s ease, box-shadow .3s ease;
 }
 body.cyber .paper-list .image-text-container:hover {
-	border-color: var(--accent-dim);
-	background: rgba(var(--accent-rgb),0.05);
+	border-color: var(--line-hot);
+	background: #ffffff;
 	transform: translateX(4px);
-	box-shadow: -2px 0 0 var(--accent), 0 6px 20px rgba(20,22,29,0.10);
+	box-shadow: -2px 0 0 var(--red), 0 6px 20px rgba(20,22,29,0.10);
 }
 body.cyber .image-text-container .image img,
 body.cyber .image-text-container img {
@@ -480,19 +505,21 @@ body.cyber .paper-toggle {
 	text-transform: uppercase;
 	font-size: 0.72em;
 	letter-spacing: 0.12em;
-	color: var(--accent);
-	background: rgba(var(--accent-rgb),0.05);
-	border: 1px solid var(--accent-dim);
+	color: var(--ink);
+	background: #ffffff;
+	border: 1px solid var(--ink);
 	border-radius: 0;
 	clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
 	transition: background .25s ease, box-shadow .25s ease, transform .15s ease;
 }
 body.cyber .paper-toggle:hover {
-	background: rgba(var(--accent-rgb),0.12);
-	box-shadow: 0 0 14px rgba(var(--accent-rgb),0.2);
+	background: var(--ink);
+	color: #ffffff;
+	border-color: var(--ink);
+	box-shadow: none;
 }
 body.cyber .paper-toggle:active { transform: translateY(1px); }
-body.cyber .paper-toggle .arrow { color: var(--accent); }
+body.cyber .paper-toggle .arrow { color: inherit; }
 
 /* "more publications" link */
 body.cyber #main .container > a[href="Publication.html"] {
@@ -523,8 +550,8 @@ body.cyber #main .container > a[href="Publication.html"]:hover {
 body.cyber #main .container > a[href="Publication.html"]:hover::before,
 body.cyber #main .container > a[href="Publication.html"]:hover::after { color: rgba(255,255,255,0.7); }
 
-/* ---------- Publication tags (theme-blue + honor accents) --- */
-/* Default label = theme steel-blue (IF / index / JCR / core / poster /
+/* ---------- Publication tags (black outline + honor accents) - */
+/* Default label = black outline on white (IF / index / JCR / core / poster /
    open-access). link & code = neutral gray. award = red, invited = gold. */
 body.cyber .tag {
 	font-family: "Space Mono", monospace;
@@ -532,9 +559,9 @@ body.cyber .tag {
 	border-radius: 0;
 	letter-spacing: 0.03em;
 	padding: 2px 9px;
-	background: rgba(var(--accent-rgb),0.09) !important;
-	color: #2a5499 !important;
-	border: 1px solid rgba(var(--accent-rgb),0.30);
+	background: #ffffff !important;
+	color: var(--ink) !important;
+	border: 1px solid var(--ink);
 	/* unified cut-corner box, matching cards / buttons / number blocks */
 	clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
 	transition: transform .15s ease, box-shadow .2s ease;
@@ -547,14 +574,14 @@ body.cyber .tag.invited { background:var(--red-soft) !important; color:var(--red
 
 /* action links: neutral gray, theme accent on hover */
 body.cyber .tag.link, body.cyber .tag.code {
-	background: rgba(22,24,29,0.05) !important;
-	color: #5a626d !important;
-	border-color: rgba(22,24,29,0.18);
+	background: #ffffff !important;
+	color: var(--dim) !important;
+	border-color: rgba(0,0,0,0.18);
 }
 body.cyber .tag.link:hover, body.cyber .tag.code:hover {
-	background: rgba(var(--accent-rgb),0.12) !important;
-	color: var(--accent) !important;
-	border-color: var(--accent-dim);
+	background: var(--ink) !important;
+	color: #ffffff !important;
+	border-color: var(--ink);
 }
 
 /* ---------- Visitor map block (if present) ------------------- */
@@ -585,7 +612,7 @@ body.cyber #footer .copyright li {
 /* ---------- Scrollbar ---------------------------------------- */
 
 body.cyber ::-webkit-scrollbar { width: 10px; height: 10px; }
-body.cyber ::-webkit-scrollbar-track { background: #e2e4e0; }
+body.cyber ::-webkit-scrollbar-track { background: #eeeeee; }
 body.cyber ::-webkit-scrollbar-thumb {
 	background: #c2c5bf;
 	border: 1px solid var(--line);
@@ -617,3 +644,8 @@ html.js body.cyber.loaded .reveal {
 	body.cyber .content-image-wrapper .text-content header.major h3 { font-size: 2.1em; }
 	body.cyber #main > section > .container > h3 { font-size: 1.4em; }
 }
+
+/* link/code tags on hover: keep white text over the black fill
+   (beats the generic #main a:hover color) */
+body.cyber #main a.tag.link:hover,
+body.cyber #main a.tag.code:hover { color: #ffffff !important; }
