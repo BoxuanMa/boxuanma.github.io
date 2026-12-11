@@ -552,7 +552,8 @@ body.cyber #main .container > a[href="Publication.html"]:hover::after { color: r
 
 /* ---------- Publication tags (black outline + honor accents) - */
 /* Default label = black outline on white (IF / index / JCR / core / poster /
-   open-access). link & code = neutral gray. award = red, invited = gold. */
+   open-access), filled black on hover. link & code = inverted.
+   award & invited = red tint, filled red on hover. */
 body.cyber .tag {
 	font-family: "Space Mono", monospace;
 	font-weight: 700;
@@ -566,23 +567,28 @@ body.cyber .tag {
 	clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
 	transition: transform .15s ease, box-shadow .2s ease;
 }
-body.cyber .tag:hover { transform: translateY(-1px); }
+body.cyber .tag:hover {
+	transform: translateY(-1px);
+	background: var(--ink) !important;
+	color: #ffffff !important;
+}
 
 /* honor badges — award & invited share one red */
 body.cyber .tag.award,
 body.cyber .tag.invited { background:var(--red-soft) !important; color:var(--red-deep) !important; border-color:rgba(var(--red-rgb),0.32); }
+body.cyber .tag.award:hover,
+body.cyber .tag.invited:hover { background:var(--red) !important; color:#ffffff !important; border-color:var(--red); }
 
-/* action links: neutral gray, theme accent on hover */
+/* action links (link / code): inverted — black fill, white on hover */
 body.cyber .tag.link, body.cyber .tag.code {
-	background: #ffffff !important;
-	color: var(--dim) !important;
-	border-color: rgba(0,0,0,0.18);
-}
-body.cyber .tag.link:hover, body.cyber .tag.code:hover {
 	background: var(--ink) !important;
 	color: #ffffff !important;
-	border-color: var(--ink);
 }
+body.cyber .tag.link:hover, body.cyber .tag.code:hover {
+	background: #ffffff !important;
+	color: var(--ink) !important;
+}
+
 
 /* ---------- Visitor map block (if present) ------------------- */
 
@@ -645,7 +651,8 @@ html.js body.cyber.loaded .reveal {
 	body.cyber #main > section > .container > h3 { font-size: 1.4em; }
 }
 
-/* link/code tags on hover: keep white text over the black fill
-   (beats the generic #main a:hover color) */
+/* link/code tags: pin text colors against the generic #main a / a:hover */
+body.cyber #main a.tag.link,
+body.cyber #main a.tag.code { color: #ffffff !important; }
 body.cyber #main a.tag.link:hover,
-body.cyber #main a.tag.code:hover { color: #ffffff !important; }
+body.cyber #main a.tag.code:hover { color: var(--ink) !important; }
